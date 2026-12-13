@@ -44,4 +44,9 @@ public class Magazine extends LibraryItem implements Borrowable {
         return "Magazine: " + getTitle() + "\nIssue #: " + issueNumber
                 + "\nYear: " + getYear() + "\nStatus: " + status;
     }
+
+    @Override
+    public String toString() {
+        return "Magazine[" + getTitle() + " #" + issueNumber + ", " + getYear() + "]";
+    }
 }

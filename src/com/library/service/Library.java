@@ -5,10 +5,12 @@ import com.library.model.LibraryItem;
 import java.util.ArrayList;
 import java.util.List;
 
+// Manages the collection; the GUI only calls these methods
 public class Library {
     private ArrayList<LibraryItem> items = new ArrayList<>();
     private int nextId = 1;
 
+    // Give each new item a unique id
     public String nextId() {
         return String.valueOf(nextId++);
     }
@@ -17,23 +19,40 @@ public class Library {
         items.add(item);
     }
 
-    public void remove(int index) {
-        items.remove(index);
+    public void remove(LibraryItem item) {
+        items.remove(item);
     }
 
+    // Update a book; undo everything if any value is invalid
     public void updateBook(Book book, String title, String author, int year, String genre) {
-        book.setTitle(title);
-        book.setAuthor(author);
-        book.setYear(year);
-        book.setGenre(genre);
+        String oldTitle = book.getTitle();
+        String oldAuthor = book.getAuthor();
+        int oldYear = book.getYear();
+        String oldGenre = book.getGenre();
+
+        try {
+            book.setTitle(title);
+            book.setAuthor(author);
+            book.setYear(year);
+            book.setGenre(genre);
+        } catch (IllegalArgumentException ex) {
+            // Restore the old values so the book isn't half-edited
+            book.setTitle(oldTitle);
+            book.setAuthor(oldAuthor);
+            book.setYear(oldYear);
+            book.setGenre(oldGenre);
+            throw ex; // let the GUI show the error
+        }
     }
 
+    // Return a copy so the GUI can't change the real list
     public List<LibraryItem> getAll() {
-        return items;
+        return new ArrayList<>(items);
     }
 
+    // Match the keyword against title or author (case-insensitive)
     public List<LibraryItem> search(String keyword) {
-        if (keyword == null || keyword.trim().isEmpty()) return items;
+        if (keyword == null || keyword.trim().isEmpty()) return new ArrayList<>(items);
 
         String k = keyword.trim().toLowerCase();
         List<LibraryItem> result = new ArrayList<>();

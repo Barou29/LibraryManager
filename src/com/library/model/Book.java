@@ -54,4 +54,9 @@ public class Book extends LibraryItem implements Borrowable {
         return "Book: " + getTitle() + "\nAuthor: " + author + "\nYear: " + getYear()
                 + "\nGenre: " + genre + "\nStatus: " + status;
     }
+
+    @Override
+    public String toString() {
+        return "Book[" + getTitle() + " by " + author + ", " + getYear() + "]";
+    }
 }
