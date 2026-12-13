@@ -1,9 +1,11 @@
+
 # Library Manager
 
 **Name:** Raven Kyle Antonio I. Baunsit  
 **Section:** G8
 
-
+# Class Diagram
+<img width="612" height="912" alt="LibraryManagerBaunsit drawio (1)" src="https://github.com/user-attachments/assets/0e054623-a8f1-4e63-bd10-7eafc7c6ca9f" />
 
 Honestly, making this Library Management System was not easy for me. I had a hard time understanding how the different parts of the code work together, especially when using inheritance and polymorphism. Sometimes, I would look at my code and get confused about what was happening. I also struggled with fixing errors and making sure that the borrow and return functions worked properly. There were times when I had to go back and check my code several times just to understand my mistakes.
 
