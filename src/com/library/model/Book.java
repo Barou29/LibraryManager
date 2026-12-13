@@ -30,5 +30,28 @@ public class Book extends LibraryItem implements Borrowable {
         this.genre = genre.trim();
     }
 
+    @Override
+    public void borrow(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Borrower name cannot be empty.");
+        }
+        borrowed = true;
+        borrowerName = name.trim();
+    }
 
+    @Override
+    public void returnItem() {
+        borrowed = false;
+        borrowerName = null;
+    }
+
+    @Override
+    public boolean isBorrowed() { return borrowed; }
+
+    @Override
+    public String getDetails() {
+        String status = borrowed ? "Borrowed by " + borrowerName : "Available";
+        return "Book: " + getTitle() + "\nAuthor: " + author + "\nYear: " + getYear()
+                + "\nGenre: " + genre + "\nStatus: " + status;
+    }
 }
